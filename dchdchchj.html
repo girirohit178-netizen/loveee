@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-color: #ff4d6d;
+            --bg-color: #fff0f3;
+            --text-color: #590d22;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            height: 100vh;
+        }
+
+        /* --- HOME PAGE STYLE --- */
+        .container {
+            display: flex;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        /* IMAGE WRAPPER (To position the button over the heart) */
+        .image-wrapper {
+            position: relative; /* Zaroori hai positioning ke liye */
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .main-img {
+            width: 400px; /* Image size */
+            max-width: 90vw;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 5px solid white;
+        }
+
+        /* THE HEART BUTTON (Invisible area over the heart) */
+        .heart-trigger {
+            position: absolute;
+            top: 55%;    /* Position adjusted for the heart */
+            left: 45%;   /* Position adjusted for the heart */
+            width: 18%;  /* Size of the clickable area */
+            height: 15%;
+            background-color: transparent; /* Invisible */
+            border: none;
+            cursor: pointer;
+            z-index: 10;
+            border-radius: 50%;
+            /* Animation to show where to click */
+            animation: pulse-ring 2s infinite;
+        }
+
+        /* Pulsing Effect (Gol Gol ghumega taaki pata chale click karna hai) */
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 77, 109, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 77, 109, 0); }
+        }
+
+        /* INSTRUCTION TEXT */
+        .instruction-tag {
+            position: absolute;
+            top: 50%;
+            left: 70%;
+            background: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            white-space: nowrap;
+            animation: floatText 2s infinite alternate;
+        }
+        .instruction-tag::after {
+            content: "👈"; /* Pointing finger */
+            margin-left: 5px;
+        }
+
+        @keyframes floatText {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(10px); }
+        }
+
+        /* --- HIDDEN LOVE LETTER PAGE --- */
+        #love-letter-view {
+            display: none; /* Initially Hidden */
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #ffe5ec 0%, #ffb3c1 100%);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .letter-card {
+            background: white;
+            padding: 40px;
+            max-width: 600px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            position: relative;
+            animation: popUp 0.8s ease-out;
+            border: 2px solid #ffccd5;
+        }
+
+        .letter-card h1 {
+            color: #d90429;
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .letter-card p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            margin-top: 20px;
+            padding: 10px 25px;
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        @keyframes popUp {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="home-view" class="container">
+        <h1 style="color: #c9184a; margin-bottom: 10px;">Welcome to Our World</h1>
+        <p>There is a secret hidden in the picture...</p>
+
+        <div class="image-wrapper">
+            <img class="main-img" src="https://thumbs.dreamstime.com/b/cute-boy-girl-stand-holding-red-heart-together-happy-couple-love-valentine-day-dating-romantic-cartoon-cute-boy-344406843.jpg" alt="Couple">
+            
+            <div class="instruction-tag">Press on heart ❤️</div>
+
+            <button class="heart-trigger" onclick="openLetter()"></button>
+        </div>
+    </div>
+
+    <div id="love-letter-view">
+        <div class="letter-card">
+            <h1>My Dear Kamna ❤️</h1>
+            <p>
+                Kamna baby i love u so so so much. <br>
+                U know what? You are my everything. <br>
+                I am missing u so so so much my love... <br><br>
+                <em>"Bus kuch aisha kaam mat kiya kro jo mujhe pasand nhii hota."</em>
+            </p>
+            <p style="font-size: 30px;">😘🌹</p>
+            <button class="close-btn" onclick="closeLetter()">Back to us</button>
+        </div>
+    </div>
+
+    <script>
+        function openLetter() {
+            // Home page ko chupao
+            document.getElementById('home-view').style.display = 'none';
+            // Love letter dikhao (Flex display taaki center me rahe)
+            document.getElementById('love-letter-view').style.display = 'flex';
+        }
+
+        function closeLetter() {
+            document.getElementById('love-letter-view').style.display = 'none';
+            document.getElementById('home-view').style.display = 'flex';
+        }
+    </script>
+
+</body>
+</html>
